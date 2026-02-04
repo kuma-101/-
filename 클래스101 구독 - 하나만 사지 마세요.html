@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<!-- saved from url=(0124)file:///private/tmp/claude-501/-Users-kuma-claude-code/a90ffd68-7438-4d16-9275-5b575774d036/scratchpad/class101-landing.html -->
+<html lang="ko"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>클래스101 구독 - 하나만 사지 마세요</title>
+    <link href="./클래스101 구독 - 하나만 사지 마세요_files/pretendard.css" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Pretendard', -apple-system, sans-serif; line-height: 1.6; color: #222; background: #fff; }
+        section { padding: 80px 20px; max-width: 720px; margin: 0 auto; }
+        .full-width { max-width: 100%; padding: 100px 20px; }
+
+        .hero {
+            background: linear-gradient(135deg, #FF6B35 0%, #FF3366 100%);
+            color: white; text-align: center; padding: 120px 20px;
+            min-height: 100vh; display: flex; flex-direction: column;
+            justify-content: center; align-items: center;
+        }
+        .hero-badge { background: rgba(255,255,255,0.2); padding: 8px 20px; border-radius: 30px; font-size: 14px; font-weight: 600; margin-bottom: 30px; }
+        .hero h1 { font-size: 52px; font-weight: 800; margin-bottom: 24px; line-height: 1.2; }
+        .hero-sub { font-size: 20px; opacity: 0.95; margin-bottom: 16px; font-weight: 500; }
+        .hero-desc { font-size: 17px; opacity: 0.85; max-width: 500px; margin-bottom: 50px; line-height: 1.8; }
+        .hero-cta { background: white; color: #FF3366; padding: 20px 60px; border-radius: 60px; font-size: 18px; font-weight: 700; cursor: pointer; border: none; box-shadow: 0 10px 40px rgba(0,0,0,0.2); transition: transform 0.3s; }
+        .hero-cta:hover { transform: translateY(-3px); }
+        .hero-note { margin-top: 20px; font-size: 14px; opacity: 0.8; }
+
+        .problem { background: #1a1a1a; color: white; text-align: center; }
+        .problem h2 { font-size: 36px; font-weight: 700; margin-bottom: 60px; line-height: 1.4; }
+        .problem h2 span { color: #FF6B35; }
+        .problem-cards { display: flex; flex-direction: column; gap: 20px; max-width: 500px; margin: 0 auto; }
+        .problem-card { background: #2a2a2a; padding: 30px; border-radius: 16px; text-align: left; }
+        .problem-card .quote { font-size: 20px; font-weight: 600; margin-bottom: 12px; color: #ccc; }
+        .problem-card .result { color: #FF6B35; font-size: 15px; }
+
+        .solution { background: #f8f8f8; text-align: center; }
+        .section-label { color: #FF3366; font-size: 14px; font-weight: 700; letter-spacing: 2px; margin-bottom: 16px; }
+        .solution h2 { font-size: 40px; font-weight: 800; margin-bottom: 20px; line-height: 1.3; }
+        .solution-sub { font-size: 18px; color: #666; margin-bottom: 60px; }
+        .solution-steps { display: flex; flex-direction: column; gap: 30px; text-align: left; }
+        .step { display: flex; gap: 20px; align-items: flex-start; background: white; padding: 30px; border-radius: 20px; box-shadow: 0 4px 20px rgba(0,0,0,0.05); }
+        .step-num { background: linear-gradient(135deg, #FF6B35, #FF3366); color: white; width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 20px; flex-shrink: 0; }
+        .step-content h3 { font-size: 20px; font-weight: 700; margin-bottom: 8px; }
+        .step-content p { color: #666; font-size: 15px; }
+
+        .compare { background: white; text-align: center; }
+        .compare h2 { font-size: 36px; font-weight: 800; margin-bottom: 60px; }
+        .compare-table { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; max-width: 600px; margin: 0 auto; }
+        .compare-col { padding: 40px 30px; border-radius: 20px; }
+        .compare-col.old { background: #f5f5f5; }
+        .compare-col.new { background: linear-gradient(135deg, #FF6B35, #FF3366); color: white; }
+        .compare-col h3 { font-size: 18px; font-weight: 700; margin-bottom: 30px; padding-bottom: 20px; border-bottom: 1px solid rgba(0,0,0,0.1); }
+        .compare-col.new h3 { border-bottom-color: rgba(255,255,255,0.3); }
+        .compare-col ul { list-style: none; text-align: left; }
+        .compare-col ul li { padding: 12px 0; font-size: 15px; display: flex; align-items: center; gap: 10px; }
+        .compare-col.old ul li::before { content: "✕"; color: #999; }
+        .compare-col.new ul li::before { content: "✓"; font-weight: 700; }
+
+        .classes { background: #1a1a1a; color: white; text-align: center; }
+        .classes h2 { font-size: 36px; font-weight: 800; margin-bottom: 16px; }
+        .classes-sub { color: #888; margin-bottom: 50px; font-size: 17px; }
+        .class-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; max-width: 600px; margin: 0 auto; }
+        .class-card { background: #2a2a2a; border-radius: 16px; padding: 30px 20px; transition: transform 0.3s; }
+        .class-card:hover { transform: translateY(-5px); }
+        .class-card .icon { font-size: 40px; margin-bottom: 16px; }
+        .class-card h4 { font-size: 18px; font-weight: 700; margin-bottom: 8px; }
+        .class-card p { color: #888; font-size: 14px; }
+        .class-card .count { color: #FF6B35; font-size: 13px; margin-top: 12px; font-weight: 600; }
+
+        .benefit { background: linear-gradient(180deg, #FFF5F0 0%, #FFF 100%); text-align: center; }
+        .benefit h2 { font-size: 40px; font-weight: 800; margin-bottom: 16px; }
+        .benefit h2 span { color: #FF3366; }
+        .benefit-sub { color: #666; font-size: 17px; margin-bottom: 50px; }
+        .benefit-box { background: white; border: 3px solid #FF3366; border-radius: 24px; padding: 50px 40px; max-width: 500px; margin: 0 auto; position: relative; }
+        .benefit-box::before { content: "SPECIAL"; position: absolute; top: -14px; left: 50%; transform: translateX(-50%); background: #FF3366; color: white; padding: 6px 20px; border-radius: 20px; font-size: 12px; font-weight: 700; }
+        .benefit-amount { font-size: 56px; font-weight: 800; color: #FF3366; margin-bottom: 8px; }
+        .benefit-amount span { font-size: 24px; }
+        .benefit-title { font-size: 20px; font-weight: 700; margin-bottom: 24px; }
+        .benefit-details { display: flex; justify-content: center; gap: 30px; color: #666; font-size: 14px; }
+        .benefit-details div { display: flex; align-items: center; gap: 6px; }
+
+        .pricing { background: white; text-align: center; }
+        .pricing h2 { font-size: 36px; font-weight: 800; margin-bottom: 50px; }
+        .price-cards { display: flex; flex-direction: column; gap: 20px; max-width: 500px; margin: 0 auto; }
+        .price-card { border: 2px solid #eee; border-radius: 20px; padding: 40px; position: relative; }
+        .price-card.featured { border-color: #FF3366; background: linear-gradient(180deg, #FFF5F8 0%, #FFF 100%); }
+        .price-card.featured::before { content: "추천"; position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: #FF3366; color: white; padding: 4px 16px; border-radius: 12px; font-size: 13px; font-weight: 700; }
+        .price-card h3 { font-size: 18px; font-weight: 600; color: #666; margin-bottom: 16px; }
+        .price-card .price { font-size: 42px; font-weight: 800; margin-bottom: 8px; }
+        .price-card .price span { font-size: 18px; font-weight: 500; }
+        .price-card .price-note { color: #888; font-size: 14px; margin-bottom: 20px; }
+        .price-card .original-price { color: #999; font-size: 16px; text-decoration: line-through; margin-bottom: 8px; }
+        .price-card ul { list-style: none; text-align: left; margin-top: 20px; padding-top: 20px; border-top: 1px solid #eee; }
+        .price-card ul li { padding: 8px 0; font-size: 14px; color: #555; display: flex; align-items: center; gap: 8px; }
+        .price-card ul li::before { content: "✓"; color: #FF3366; font-weight: 700; }
+
+        .reviews { background: #f8f8f8; text-align: center; }
+        .reviews h2 { font-size: 36px; font-weight: 800; margin-bottom: 50px; }
+        .review-cards { display: flex; flex-direction: column; gap: 20px; }
+        .review-card { background: white; padding: 30px; border-radius: 20px; text-align: left; box-shadow: 0 4px 20px rgba(0,0,0,0.05); }
+        .review-card .stars { color: #FFB800; font-size: 18px; margin-bottom: 16px; }
+        .review-card .text { font-size: 16px; line-height: 1.8; margin-bottom: 20px; color: #333; }
+        .review-card .author { display: flex; align-items: center; gap: 12px; }
+        .review-card .avatar { width: 44px; height: 44px; background: linear-gradient(135deg, #FF6B35, #FF3366); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; }
+        .review-card .author-info .name { font-weight: 600; font-size: 15px; }
+        .review-card .author-info .meta { color: #888; font-size: 13px; }
+
+        .faq { background: white; }
+        .faq h2 { font-size: 36px; font-weight: 800; margin-bottom: 50px; text-align: center; }
+        .faq-list { max-width: 600px; margin: 0 auto; }
+        .faq-item { border-bottom: 1px solid #eee; }
+        .faq-q { padding: 24px 0; font-size: 17px; font-weight: 600; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+        .faq-q::after { content: "+"; font-size: 24px; color: #999; transition: transform 0.3s; }
+        .faq-item.active .faq-q::after { transform: rotate(45deg); }
+        .faq-a { padding: 0 0 24px; color: #666; font-size: 15px; line-height: 1.8; display: none; }
+        .faq-item.active .faq-a { display: block; }
+
+        .final-cta { background: linear-gradient(135deg, #FF6B35 0%, #FF3366 100%); color: white; text-align: center; padding: 100px 20px; }
+        .final-cta h2 { font-size: 44px; font-weight: 800; margin-bottom: 16px; }
+        .final-cta p { font-size: 18px; opacity: 0.9; margin-bottom: 40px; }
+        .final-cta .cta-btn { background: white; color: #FF3366; padding: 22px 70px; border-radius: 60px; font-size: 20px; font-weight: 700; cursor: pointer; border: none; transition: transform 0.3s; }
+        .final-cta .cta-btn:hover { transform: translateY(-3px); }
+        .final-cta .guarantee { margin-top: 24px; font-size: 14px; opacity: 0.8; }
+
+        footer { background: #1a1a1a; color: #888; padding: 40px 20px; text-align: center; font-size: 13px; }
+        footer a { color: #888; }
+
+        .floating-cta { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: linear-gradient(135deg, #FF6B35 0%, #FF3366 100%); color: white; padding: 16px 40px; border-radius: 50px; font-size: 16px; font-weight: 700; box-shadow: 0 4px 20px rgba(255,51,102,0.4); z-index: 100; cursor: pointer; border: none; transition: transform 0.3s, opacity 0.3s; }
+        .floating-cta:hover { transform: translateX(-50%) translateY(-3px); }
+
+        /* 모달 */
+        .modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.9); display: none; justify-content: center; align-items: center; z-index: 1000; }
+        .modal-overlay.active { display: flex; }
+        .modal-content { background: linear-gradient(180deg, #1a1a2e 0%, #16213e 100%); border-radius: 30px; padding: 40px 30px; max-width: 480px; width: 95%; text-align: center; position: relative; }
+        .modal-close { position: absolute; top: 15px; right: 15px; background: rgba(255,255,255,0.1); border: none; color: white; width: 36px; height: 36px; border-radius: 50%; cursor: pointer; font-size: 18px; }
+        .modal-title { color: white; font-size: 26px; font-weight: 800; margin-bottom: 8px; }
+        .modal-subtitle { color: rgba(255,255,255,0.6); font-size: 14px; margin-bottom: 25px; }
+
+        /* SVG 룰렛 */
+        .roulette-container { position: relative; width: 300px; height: 300px; margin: 0 auto 25px; }
+        .roulette-wheel-svg { width: 100%; height: 100%; transition: transform 6s cubic-bezier(0.15, 0.60, 0.20, 1); filter: drop-shadow(0 0 25px rgba(255,51,102,0.5)); }
+        .wheel-pointer { position: absolute; top: -5px; left: 50%; transform: translateX(-50%); z-index: 20; width: 0; height: 0; border-left: 14px solid transparent; border-right: 14px solid transparent; border-top: 28px solid #FFD700; filter: drop-shadow(0 3px 5px rgba(0,0,0,0.4)); }
+
+        .spin-btn { background: linear-gradient(135deg, #FFD700, #FFA500); color: #1a1a1a; border: none; padding: 16px 50px; border-radius: 50px; font-size: 17px; font-weight: 800; cursor: pointer; box-shadow: 0 6px 25px rgba(255,215,0,0.4); transition: transform 0.3s; }
+        .spin-btn:hover:not(:disabled) { transform: translateY(-2px); }
+        .spin-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+        .result-screen { display: none; }
+        .result-screen.active { display: block; animation: fadeIn 0.5s ease; }
+        @keyframes fadeIn { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+        .result-badge { display: inline-block; background: linear-gradient(135deg, #FFD700, #FFA500); color: #1a1a1a; padding: 8px 20px; border-radius: 30px; font-size: 13px; font-weight: 800; margin-bottom: 15px; animation: pulse 1s infinite; }
+        @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+        .result-amount { font-size: 54px; font-weight: 900; background: linear-gradient(135deg, #00D4FF, #00FF88); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin: 8px 0; }
+        .result-original { color: rgba(255,255,255,0.5); font-size: 16px; text-decoration: line-through; }
+        .result-final { color: #00FF88; font-size: 28px; font-weight: 800; margin: 8px 0 15px; }
+        .result-desc { color: rgba(255,255,255,0.7); font-size: 13px; margin-bottom: 20px; }
+        .result-cta { background: linear-gradient(135deg, #FF6B35, #FF3366); color: white; border: none; padding: 16px 40px; border-radius: 50px; font-size: 16px; font-weight: 700; cursor: pointer; text-decoration: none; display: inline-block; }
+        .result-timer { margin-top: 15px; color: #FF6B35; font-size: 13px; }
+
+        .confetti { position: fixed; pointer-events: none; z-index: 2000; animation: confetti-fall 3s ease-out forwards; }
+        @keyframes confetti-fall { 0% { transform: translateY(0) rotate(0deg); opacity: 1; } 100% { transform: translateY(100vh) rotate(720deg); opacity: 0; } }
+
+        @media (max-width: 600px) {
+            .hero h1 { font-size: 36px; }
+            .problem h2, .solution h2, .compare h2, .classes h2, .benefit h2, .pricing h2, .reviews h2, .faq h2 { font-size: 28px; }
+            .final-cta h2 { font-size: 32px; }
+            .compare-table, .class-grid { grid-template-columns: 1fr; }
+            .benefit-amount { font-size: 44px; }
+            .benefit-details { flex-direction: column; gap: 10px; }
+            section { padding: 60px 20px; }
+            .roulette-container { width: 260px; height: 260px; }
+            .modal-content { padding: 30px 20px; }
+            .result-amount { font-size: 44px; }
+        }
+    </style>
+</head>
+<body style="">
+    <section class="hero full-width">
+        <div class="hero-badge">6,100+ 클래스 무제한 구독</div>
+        <h1>하나만 사지 마세요</h1>
+        <p class="hero-sub">지금 중요한 건 얼마나 오래 들을 수 있느냐가 아닙니다.</p>
+        <p class="hero-desc">지금부터 얼마나 자유롭게 배울 수 있느냐.<br>하나의 강의에 모든 판단을 맡기지 않아도 됩니다.</p>
+        <button class="hero-cta" onclick="openRouletteModal()">내 할인 금액 뽑기</button>
+        <p class="hero-note">정가 358,800원에서 최대 179,000원 할인</p>
+    </section>
+
+    <section class="problem full-width">
+        <h2>"언젠가 들어야지"<br>그 강의, <span>정말 들으셨나요?</span></h2>
+        <div class="problem-cards">
+            <div class="problem-card"><p class="quote">"평생 소장이니까 나중에 들어도 되겠지"</p><p class="result">→ 결제 후 1년째 미시청</p></div>
+            <div class="problem-card"><p class="quote">"이 강의 하나면 충분할 것 같아"</p><p class="result">→ 스타일이 안 맞아서 중도 포기</p></div>
+            <div class="problem-card"><p class="quote">"할인할 때 사두면 손해는 아니야"</p><p class="result">→ 장바구니에만 12개 대기 중</p></div>
+        </div>
+    </section>
+
+    <section class="solution">
+        <p class="section-label">SOLUTION</p>
+        <h2>클래스101 구독은<br>이렇게 작동합니다</h2>
+        <p class="solution-sub">한 강의에 올인하지 않아도 됩니다.</p>
+        <div class="solution-steps">
+            <div class="step"><div class="step-num">1</div><div class="step-content"><h3>가볍게 훑기</h3><p>관심 분야의 여러 강의를 부담 없이 들어봅니다.</p></div></div>
+            <div class="step"><div class="step-num">2</div><div class="step-content"><h3>기준 만들기</h3><p>나에게 맞는 강의 스타일과 난이도를 찾습니다.</p></div></div>
+            <div class="step"><div class="step-num">3</div><div class="step-content"><h3>깊게 파고들기</h3><p>필요한 부분을 선택해서 집중적으로 학습합니다.</p></div></div>
+            <div class="step"><div class="step-num">4</div><div class="step-content"><h3>다음 단계로</h3><p>목표가 바뀌면 언제든 새로운 분야로 확장합니다.</p></div></div>
+        </div>
+    </section>
+
+    <section class="compare">
+        <h2>평생 소장 vs 지금 시작</h2>
+        <div class="compare-table">
+            <div class="compare-col old"><h3>평생 소장 강의</h3><ul><li>언젠가 들어야지 (미룸)</li><li>한 강의에 올인</li><li>스타일 안 맞으면 손해</li><li>다음 단계는 또 결제</li></ul></div>
+            <div class="compare-col new"><h3>클래스101 구독</h3><ul><li>지금 바로 시작</li><li>여러 강의 비교 가능</li><li>안 맞으면 다른 강의로</li><li>다음 단계도 무제한</li></ul></div>
+        </div>
+    </section>
+
+    <section class="classes full-width">
+        <h2>어떤 걸 배우고 싶으세요?</h2>
+        <p class="classes-sub">6,100개 이상의 클래스가 기다리고 있어요</p>
+        <div class="class-grid">
+            <div class="class-card"><div class="icon">🎨</div><h4>디자인</h4><p>피그마, 포토샵, 일러스트</p><div class="count">1,200+ 클래스</div></div>
+            <div class="class-card"><div class="icon">💻</div><h4>개발</h4><p>코딩, 앱개발, 데이터</p><div class="count">800+ 클래스</div></div>
+            <div class="class-card"><div class="icon">📈</div><h4>투자/재테크</h4><p>주식, 부동산, 세금</p><div class="count">600+ 클래스</div></div>
+            <div class="class-card"><div class="icon">🎬</div><h4>영상/3D</h4><p>프리미어, 블렌더, 유튜브</p><div class="count">900+ 클래스</div></div>
+            <div class="class-card"><div class="icon">✍️</div><h4>글쓰기</h4><p>카피라이팅, 브런치, 출판</p><div class="count">400+ 클래스</div></div>
+            <div class="class-card"><div class="icon">🏃</div><h4>라이프스타일</h4><p>운동, 요리, 자기계발</p><div class="count">1,200+ 클래스</div></div>
+        </div>
+    </section>
+
+    <section class="benefit">
+        <p class="section-label">SPECIAL OFFER</p>
+        <h2>지금 시작하면<br><span>최대 50% 할인</span></h2>
+        <p class="benefit-sub">룰렛을 돌려 나만의 할인 금액을 확인하세요</p>
+        <div class="benefit-box">
+            <div class="benefit-amount"><span>최대</span> -179,000원</div>
+            <div class="benefit-title">할인 혜택</div>
+            <div class="benefit-details"><div>🎰 룰렛 뽑기</div><div>💰 정가 358,800원</div></div>
+        </div>
+    </section>
+
+    <section class="pricing" id="pricing">
+        <h2>구독 플랜</h2>
+        <div class="price-cards">
+            <div class="price-card featured">
+                <h3>연간 구독</h3>
+                <div class="original-price">정가 358,800원</div>
+                <div class="price">179,800원~</div>
+                <div class="price-note">룰렛 할인 적용 시 (최대 50% 할인)</div>
+                <ul><li>6,100개 클래스 무제한</li><li>신규 클래스 자동 추가</li><li>오프라인 저장 가능</li><li>룰렛 할인 적용</li></ul>
+            </div>
+            <div class="price-card">
+                <h3>월간 구독</h3>
+                <div class="price">29,900원<span>/월</span></div>
+                <div class="price-note">언제든 해지 가능</div>
+                <ul><li>6,100개 클래스 무제한</li><li>신규 클래스 자동 추가</li><li>오프라인 저장 가능</li></ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="reviews">
+        <h2>구독자 후기</h2>
+        <div class="review-cards">
+            <div class="review-card"><div class="stars">★★★★★</div><p class="text">"예전엔 강의 하나 고르는 데 일주일이 걸렸어요. 이제는 일단 들어보고 아니면 다른 거 듣습니다."</p><div class="author"><div class="avatar">J</div><div class="author-info"><div class="name">정**</div><div class="meta">디자인 학습 중 · 구독 8개월</div></div></div></div>
+            <div class="review-card"><div class="stars">★★★★★</div><p class="text">"주식 강의 듣다가 세금 강의 필요해졌는데, 추가 결제 없이 바로 들을 수 있어서 좋았어요."</p><div class="author"><div class="avatar">K</div><div class="author-info"><div class="name">김**</div><div class="meta">재테크 학습 중 · 구독 1년</div></div></div></div>
+            <div class="review-card"><div class="stars">★★★★★</div><p class="text">"영상편집 배우려고 시작했는데 3D도 해보고 모션그래픽도 해보고... 구독이 진가를 발휘하더라고요."</p><div class="author"><div class="avatar">L</div><div class="author-info"><div class="name">이**</div><div class="meta">영상 크리에이터 · 구독 6개월</div></div></div></div>
+        </div>
+    </section>
+
+    <section class="faq">
+        <h2>자주 묻는 질문</h2>
+        <div class="faq-list">
+            <div class="faq-item active"><div class="faq-q">구독하면 모든 클래스를 들을 수 있나요?</div><div class="faq-a">네, 클래스101의 6,100개 이상 모든 클래스를 무제한으로 수강할 수 있습니다.</div></div>
+            <div class="faq-item"><div class="faq-q">룰렛 할인은 어떻게 적용되나요?</div><div class="faq-a">룰렛을 돌려 당첨된 할인 금액이 정가 358,800원에서 차감됩니다. 최대 179,000원까지 할인받을 수 있습니다.</div></div>
+            <div class="faq-item"><div class="faq-q">중간에 해지할 수 있나요?</div><div class="faq-a">월간 구독은 언제든 해지 가능합니다. 연간 구독의 경우 7일 내 환불이 가능합니다.</div></div>
+            <div class="faq-item"><div class="faq-q">오프라인에서도 수강할 수 있나요?</div><div class="faq-a">네, 클래스101 앱에서 강의를 다운로드하면 인터넷 연결 없이도 수강하실 수 있습니다.</div></div>
+        </div>
+    </section>
+
+    <section class="final-cta full-width">
+        <h2>하나만 사지 마세요</h2>
+        <p>지금부터, 자유롭게 시작하세요</p>
+        <button class="cta-btn" onclick="openRouletteModal()">내 할인 금액 뽑기</button>
+        <p class="guarantee">7일 내 환불 보장 · 6,100개 클래스 전체 이용</p>
+    </section>
+
+    <button class="floating-cta" onclick="openRouletteModal()" style="opacity: 0; pointer-events: none;">🎰 내 할인 금액 뽑기</button>
+
+    <footer>
+        <p>클래스101 | 대표 고지연 | 사업자등록번호 000-00-00000</p>
+        <p style="margin-top: 8px;"><a href="file:///private/tmp/claude-501/-Users-kuma-claude-code/a90ffd68-7438-4d16-9275-5b575774d036/scratchpad/class101-landing.html#">이용약관</a> · <a href="file:///private/tmp/claude-501/-Users-kuma-claude-code/a90ffd68-7438-4d16-9275-5b575774d036/scratchpad/class101-landing.html#">개인정보처리방침</a> · <a href="file:///private/tmp/claude-501/-Users-kuma-claude-code/a90ffd68-7438-4d16-9275-5b575774d036/scratchpad/class101-landing.html#">고객센터</a></p>
+    </footer>
+
+    <!-- 룰렛 모달 -->
+    <div class="modal-overlay" id="rouletteModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeRouletteModal()">✕</button>
+            <div id="rouletteScreen" style="display: none;">
+                <h2 class="modal-title">🎰 할인 룰렛</h2>
+                <p class="modal-subtitle">룰렛을 돌려 나만의 할인 금액을 확인하세요!</p>
+                <div class="roulette-container">
+                    <div class="wheel-pointer"></div>
+                    <svg class="roulette-wheel-svg" id="wheel" viewBox="0 0 200 200" style="transition: none; transform: rotate(0deg);"><path d="M 100 100 L 100 5 A 95 95 0 0 1 124.58780928473948 8.237046502538504 Z" fill="#FFD700" stroke="#fff" stroke-width="2"></path><g transform="translate(108.67999178263344, 34.0689167186416) rotate(7.5)"><text text-anchor="middle" dominant-baseline="middle" fill="#1a1a1a" font-size="8" font-weight="800">-17.9만</text></g><path d="M 100 100 L 124.58780928473948 8.237046502538504 A 95 95 0 0 1 154.4897614533494 22.180555792545775 Z" fill="#FF3366" stroke="#fff" stroke-width="2"></path><g transform="translate(128.10411440575652, 39.73053216206278) rotate(25)"><text text-anchor="middle" dominant-baseline="middle" fill="#fff" font-size="8" font-weight="800">-15만</text></g><path d="M 100 100 L 154.4897614533494 22.180555792545775 A 95 95 0 0 1 186.09923976848174 59.85126513463355 Z" fill="#FF6B35" stroke="#fff" stroke-width="2"></path><g transform="translate(150.94195546741204, 57.25462395584514) rotate(50)"><text text-anchor="middle" dominant-baseline="middle" fill="#fff" font-size="10" font-weight="800">-12만</text></g><path d="M 100 100 L 186.09923976848174 59.85126513463355 A 95 95 0 0 1 191.7629534974615 124.58780928473948 Z" fill="#FF3366" stroke="#fff" stroke-width="2"></path><g transform="translate(166.24694742310106, 94.20414310728073) rotate(85)"><text text-anchor="middle" dominant-baseline="middle" fill="#fff" font-size="10" font-weight="800">-10만</text></g><path d="M 100 100 L 191.7629534974615 124.58780928473948 A 95 95 0 0 1 140.14873486536646 186.09923976848174 Z" fill="#FF6B35" stroke="#fff" stroke-width="2"></path><g transform="translate(150.94195546741204, 142.74537604415485) rotate(130)"><text text-anchor="middle" dominant-baseline="middle" fill="#fff" font-size="10" font-weight="800">-8만</text></g><path d="M 100 100 L 140.14873486536646 186.09923976848174 A 95 95 0 0 1 45.51023854665065 177.81944420745424 Z" fill="#FF3366" stroke="#fff" stroke-width="2"></path><g transform="translate(94.20414310728073, 166.24694742310106) rotate(365)"><text text-anchor="middle" dominant-baseline="middle" fill="#fff" font-size="10" font-weight="800">-6만</text></g><path d="M 100 100 L 45.51023854665065 177.81944420745424 A 95 95 0 0 1 8.237046502538504 75.41219071526056 Z" fill="#FF6B35" stroke="#fff" stroke-width="2"></path><g transform="translate(37.5104407177371, 122.74433953115698) rotate(430)"><text text-anchor="middle" dominant-baseline="middle" fill="#fff" font-size="10" font-weight="800">-4만</text></g><path d="M 100 100 L 8.237046502538504 75.41219071526056 A 95 95 0 0 1 99.99999999999999 5 Z" fill="#FF3366" stroke="#fff" stroke-width="2"></path><g transform="translate(59.51736497092006, 47.242002870632874) rotate(502.5)"><text text-anchor="middle" dominant-baseline="middle" fill="#fff" font-size="10" font-weight="800">-2만</text></g><circle cx="100" cy="100" r="95" fill="none" stroke="#FF3366" stroke-width="4"></circle><circle cx="100" cy="100" r="15" fill="#fff"></circle></svg>
+                </div>
+                <button class="spin-btn" id="spinBtn" onclick="spinWheel()">룰렛 돌리기</button>
+            </div>
+            <div id="resultScreen" class="result-screen active">
+                <div class="result-badge" id="resultBadge">🎉 상위 0.1% 혜택 당첨!</div>
+                <h2 class="modal-title">축하합니다!</h2>
+                <div class="result-amount" id="resultAmount">-179,000원</div>
+                <div class="result-original">정가 358,800원</div>
+                <div class="result-final" id="resultFinal">최종 179,800원</div>
+                <p class="result-desc">지금 바로 구독을 시작하면<br>위 할인 금액이 자동 적용됩니다</p>
+                <a href="file:///private/tmp/claude-501/-Users-kuma-claude-code/a90ffd68-7438-4d16-9275-5b575774d036/scratchpad/class101-landing.html#pricing" class="result-cta" onclick="closeRouletteModal()">이 가격으로 구독하기</a>
+                <div class="result-timer">⏰ 이 혜택은 24시간 동안만 유효합니다</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const ORIGINAL_PRICE = 358800;
+
+        // 할인 데이터: 시각적 각도(작을수록 희귀해 보임), 실제 확률(90%가 최대할인)
+        const discounts = [
+            { amount: 179000, label: '-179,000원', shortLabel: '-17.9만', badge: '🎉 상위 0.1% 혜택 당첨!', visualAngle: 15, weight: 90 },
+            { amount: 150000, label: '-150,000원', shortLabel: '-15만', badge: '🎊 상위 1% 혜택!', visualAngle: 20, weight: 3 },
+            { amount: 120000, label: '-120,000원', shortLabel: '-12만', badge: '✨ 상위 5% 혜택!', visualAngle: 30, weight: 2 },
+            { amount: 100000, label: '-100,000원', shortLabel: '-10만', badge: '🌟 상위 10% 혜택!', visualAngle: 40, weight: 1.5 },
+            { amount: 80000, label: '-80,000원', shortLabel: '-8만', badge: '💫 상위 20% 혜택!', visualAngle: 50, weight: 1.5 },
+            { amount: 60000, label: '-60,000원', shortLabel: '-6만', badge: '⭐ 상위 30% 혜택!', visualAngle: 60, weight: 1 },
+            { amount: 40000, label: '-40,000원', shortLabel: '-4만', badge: '🎁 할인 혜택!', visualAngle: 70, weight: 0.5 },
+            { amount: 20000, label: '-20,000원', shortLabel: '-2만', badge: '🎁 할인 혜택!', visualAngle: 75, weight: 0.5 }
+        ];
+
+        const colors = ['#FFD700', '#FF3366', '#FF6B35', '#FF3366', '#FF6B35', '#FF3366', '#FF6B35', '#FF3366'];
+        let isSpinning = false;
+        let currentRotation = 0;
+        let segmentData = [];
+
+        function createWheel() {
+            const svg = document.getElementById('wheel');
+            svg.innerHTML = '';
+            const cx = 100, cy = 100, r = 95;
+
+            // 포인터가 12시 방향에 있으므로, 12시부터 시계방향으로 세그먼트 배치
+            // SVG에서 12시 = -90도
+            let currentAngle = -90;
+            segmentData = [];
+
+            discounts.forEach((d, i) => {
+                const startAngle = currentAngle;
+                const endAngle = currentAngle + d.visualAngle;
+                const midAngle = (startAngle + endAngle) / 2;
+
+                segmentData.push({ start: startAngle, end: endAngle, mid: midAngle, index: i });
+
+                const startRad = (startAngle * Math.PI) / 180;
+                const endRad = (endAngle * Math.PI) / 180;
+
+                const x1 = cx + r * Math.cos(startRad);
+                const y1 = cy + r * Math.sin(startRad);
+                const x2 = cx + r * Math.cos(endRad);
+                const y2 = cy + r * Math.sin(endRad);
+
+                const largeArc = d.visualAngle > 180 ? 1 : 0;
+
+                // 세그먼트 path
+                const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+                path.setAttribute('d', `M ${cx} ${cy} L ${x1} ${y1} A ${r} ${r} 0 ${largeArc} 1 ${x2} ${y2} Z`);
+                path.setAttribute('fill', colors[i]);
+                path.setAttribute('stroke', '#fff');
+                path.setAttribute('stroke-width', '2');
+                svg.appendChild(path);
+
+                // 텍스트 - 방사형 배치 (중심에서 바깥으로 읽히도록)
+                const textRad = (midAngle * Math.PI) / 180;
+                const textR = r * 0.7;
+                const tx = cx + textR * Math.cos(textRad);
+                const ty = cy + textR * Math.sin(textRad);
+
+                // 텍스트 그룹
+                const textGroup = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+
+                // 텍스트 회전: 방사형으로 (중심에서 바깥 방향)
+                // 아래쪽 반원(90도 ~ -90도 제외)의 텍스트는 뒤집어서 읽기 쉽게
+                let textRotation = midAngle + 90; // 기본: 방사형
+                const isRightSide = midAngle >= -90 && midAngle <= 90;
+                if (!isRightSide) {
+                    textRotation += 180;
+                }
+
+                textGroup.setAttribute('transform', `translate(${tx}, ${ty}) rotate(${textRotation})`);
+
+                const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+                text.setAttribute('text-anchor', 'middle');
+                text.setAttribute('dominant-baseline', 'middle');
+                text.setAttribute('fill', i === 0 ? '#1a1a1a' : '#fff');
+                text.setAttribute('font-size', d.visualAngle < 25 ? '8' : '10');
+                text.setAttribute('font-weight', '800');
+                text.textContent = d.shortLabel;
+
+                textGroup.appendChild(text);
+                svg.appendChild(textGroup);
+
+                currentAngle = endAngle;
+            });
+
+            // 외곽 원
+            const outerCircle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+            outerCircle.setAttribute('cx', cx);
+            outerCircle.setAttribute('cy', cy);
+            outerCircle.setAttribute('r', r);
+            outerCircle.setAttribute('fill', 'none');
+            outerCircle.setAttribute('stroke', '#FF3366');
+            outerCircle.setAttribute('stroke-width', '4');
+            svg.appendChild(outerCircle);
+
+            // 중앙 원 (작게)
+            const centerCircle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+            centerCircle.setAttribute('cx', cx);
+            centerCircle.setAttribute('cy', cy);
+            centerCircle.setAttribute('r', '15');
+            centerCircle.setAttribute('fill', '#fff');
+            svg.appendChild(centerCircle);
+        }
+
+        function openRouletteModal() {
+            document.getElementById('rouletteModal').classList.add('active');
+            document.getElementById('rouletteScreen').style.display = 'block';
+            document.getElementById('resultScreen').classList.remove('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeRouletteModal() {
+            document.getElementById('rouletteModal').classList.remove('active');
+            document.body.style.overflow = '';
+            setTimeout(() => {
+                const wheel = document.getElementById('wheel');
+                wheel.style.transition = 'none';
+                wheel.style.transform = 'rotate(0deg)';
+                currentRotation = 0;
+                isSpinning = false;
+                document.getElementById('spinBtn').disabled = false;
+            }, 300);
+        }
+
+        function weightedRandom() {
+            const totalWeight = discounts.reduce((sum, d) => sum + d.weight, 0);
+            let random = Math.random() * totalWeight;
+            for (let i = 0; i < discounts.length; i++) {
+                random -= discounts[i].weight;
+                if (random <= 0) return i;
+            }
+            return 0;
+        }
+
+        function spinWheel() {
+            if (isSpinning) return;
+            isSpinning = true;
+            document.getElementById('spinBtn').disabled = true;
+
+            const wheel = document.getElementById('wheel');
+            const winIndex = weightedRandom();
+
+            // 당첨 세그먼트의 중앙 각도
+            const segment = segmentData[winIndex];
+            const midAngle = segment.mid;
+
+            // 세그먼트 중앙이 12시 방향(-90도)에 오도록 계산
+            // 현재 midAngle 위치에 있는 세그먼트가 -90도로 가려면
+            // 룰렛을 (midAngle - (-90)) = (midAngle + 90)도 반시계 회전
+            // CSS rotate는 양수가 시계방향이므로, -(midAngle + 90) 또는 360 - (midAngle + 90)
+
+            let targetAngle = -(midAngle + 90);
+            // 양수로 만들기 (시계방향 회전)
+            while (targetAngle < 0) targetAngle += 360;
+
+            const spins = 6 + Math.floor(Math.random() * 3);
+            const finalRotation = spins * 360 + targetAngle;
+
+            wheel.style.transition = 'transform 6s cubic-bezier(0.15, 0.60, 0.20, 1)';
+            wheel.style.transform = `rotate(${finalRotation}deg)`;
+
+            currentRotation = finalRotation;
+
+            setTimeout(() => showResult(winIndex), 6200);
+        }
+
+        function showResult(index) {
+            const discount = discounts[index];
+            const finalPrice = ORIGINAL_PRICE - discount.amount;
+
+            document.getElementById('rouletteScreen').style.display = 'none';
+            document.getElementById('resultScreen').classList.add('active');
+            document.getElementById('resultBadge').textContent = discount.badge;
+            document.getElementById('resultAmount').textContent = discount.label;
+            document.getElementById('resultFinal').textContent = `최종 ${finalPrice.toLocaleString()}원`;
+
+            createConfetti();
+        }
+
+        function createConfetti() {
+            const colors = ['#FF6B35', '#FF3366', '#FFD700', '#FFA500', '#00D4FF', '#00FF88'];
+            for (let i = 0; i < 80; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + 'vw';
+                    confetti.style.top = '-10px';
+                    confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.width = (Math.random() * 10 + 5) + 'px';
+                    confetti.style.height = (Math.random() * 10 + 5) + 'px';
+                    confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+                    document.body.appendChild(confetti);
+                    setTimeout(() => confetti.remove(), 3500);
+                }, i * 25);
+            }
+        }
+
+        // FAQ
+        document.querySelectorAll('.faq-q').forEach(q => {
+            q.addEventListener('click', () => q.parentElement.classList.toggle('active'));
+        });
+
+        // 플로팅 버튼
+        const floatingCta = document.querySelector('.floating-cta');
+        const hero = document.querySelector('.hero');
+        floatingCta.style.opacity = '0';
+        floatingCta.style.pointerEvents = 'none';
+        window.addEventListener('scroll', () => {
+            const show = window.scrollY > hero.offsetHeight - 100;
+            floatingCta.style.opacity = show ? '1' : '0';
+            floatingCta.style.pointerEvents = show ? 'auto' : 'none';
+        });
+
+        // 스크롤
+        document.querySelectorAll('a[href^="#"]').forEach(a => {
+            a.addEventListener('click', e => {
+                e.preventDefault();
+                document.querySelector(a.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+
+        // 모달 닫기
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') closeRouletteModal(); });
+        document.getElementById('rouletteModal').addEventListener('click', e => {
+            if (e.target.classList.contains('modal-overlay')) closeRouletteModal();
+        });
+
+        // 초기화
+        createWheel();
+    </script>
+
+
+</body></html>
